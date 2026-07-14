@@ -1,0 +1,45 @@
+version: '3.1'
+slots:
+  form_0_zipcode:
+    type: text
+    mappings:
+    - type: from_llm
+responses:
+  utter_ask_form_0_zipcode:
+  - text: Please enter your zip code to check service availability.
+  utter_form_0_complete:
+  - text: Thanks for sharing your zip code! We'll check the service options for you.
+    metadata:
+      rephrase: true
+  utter_form_0_failed:
+  - text: I couldn't check that right now. Please try again later.
+    metadata:
+      rephrase: true
+  utter_session_greeting:
+  - text: Hi there! I’m here to help you with your Cox services, whether you need
+      assistance with your internet, mobile, or TV. Just ask me anything!
+  utter_no_knowledge_base:
+  - text: 'I’m sorry, I’m not sure about that. Let’s try something else! You can reach
+      the team here: https://www.cox.com/residential/home.html'
+    metadata:
+      rephrase: true
+  utter_no_relevant_answer_found:
+  - text: 'I’m sorry, I’m not sure about that. Let’s try something else! You can reach
+      the team here: https://www.cox.com/residential/home.html'
+    metadata:
+      rephrase: true
+  utter_cannot_handle:
+  - text: 'I’m sorry, I’m not sure about that. Let’s try something else! You can reach
+      the team here: https://www.cox.com/residential/home.html'
+    metadata:
+      rephrase: true
+  utter_internal_error_rasa:
+  - text: 'Oops! It seems something went wrong. Can we give it another shot? You can
+      also reach the team directly here: https://www.cox.com/residential/home.html'
+    metadata:
+      rephrase: true
+actions:
+- action_submit_form_0
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
